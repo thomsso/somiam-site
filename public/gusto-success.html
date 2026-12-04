@@ -5,22 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bienvenue sur Gusto — So MIAM</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111111'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='13' fill='%23F5C400'>SM</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23121211'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='13' fill='%23F5C403'>SM</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --y: #F5C400;
-  --k: #111111;
-  --w: #FFFFFF;
-  --cream: #FFF8E7;
+  /* Couleurs (rôles, pas noms de couleur) */
+  --bg-primary: #FFF8E7;
+  --bg-secondary: #FCFCFC;
+  --bg-rupture: #121211;
+  --bg-rupture-cle: #F5C403;
+  --text-primary: #121211;
+  --text-soft: #4A463E;
+  --text-inverse: #FFF8E7;
+  --accent: #F5C403;
+  --success: #1A7A4A;
+  --error: #C0392B;
+
+  /* Typographie */
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+
+  /* Échelle typo (mobile-first) */
+  --fs-h1: 2.75rem;
+  --fs-h2: 2.125rem;
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-caption: 0.75rem;
+
+  /* Échelle d'espacement (multiples de 4px) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-section: 3.25rem;
+
+  /* Rayons et bordures */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border-subtle: 1px solid rgba(0,0,0,0.08);
+
+  /* Ombre, transitions */
+  --shadow-soft: 0 2px 12px rgba(0,0,0,0.04);
+  --transition: 0.2s ease;
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 4.5rem;
+    --fs-h2: 3.25rem;
+    --fs-h3: 1.5rem;
+    --fs-body: 1.125rem;
+    --space-section: 5rem;
+  }
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  font-family: 'Space Grotesk', sans-serif;
-  background: var(--k);
-  color: var(--w);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -28,13 +74,14 @@ body {
   justify-content: center;
   padding: 32px 20px;
   text-align: center;
+  -webkit-font-smoothing: antialiased;
 }
 .check {
   width: 80px; height: 80px;
-  background: var(--y);
+  background: var(--accent);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 32px;
+  margin: var(--space-section) auto 32px;
   animation: pop 0.4s ease-out;
 }
 .check svg { width: 40px; height: 40px; }
@@ -43,78 +90,94 @@ body {
   70% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
+@media (prefers-reduced-motion: reduce) { .check { animation: none; } }
 h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(28px, 5vw, 42px);
-  font-weight: 800;
-  margin-bottom: 16px;
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-lg);
+  line-height: 1;
 }
-h1 em { color: var(--y); font-style: normal; }
+/* Le mot frappé du bloc jaune (signature, fond clair) */
+h1 em {
+  font-style: normal;
+  background: var(--accent);
+  padding: 1px 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .sub {
-  font-size: 18px;
-  color: #aaa;
+  color: var(--text-soft);
   max-width: 480px;
   line-height: 1.6;
-  margin-bottom: 40px;
+  margin-bottom: var(--space-xl);
 }
 .steps {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 420px;
+  gap: 14px;
+  max-width: 440px;
   width: 100%;
-  margin-bottom: 40px;
+  margin-bottom: var(--space-xl);
   text-align: left;
 }
 .step {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: #1A1A1A;
+  background: var(--bg-secondary);
+  border: var(--border-subtle);
   padding: 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 .step-num {
-  background: var(--y);
-  color: var(--k);
-  font-weight: 700;
+  background: var(--bg-rupture);
+  color: var(--text-inverse);
+  font-weight: 600;
   width: 28px; height: 28px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   font-size: 14px;
 }
-.step-text { font-size: 15px; line-height: 1.5; color: #ccc; }
-.step-text strong { color: var(--w); }
+.step-text { font-size: 15px; line-height: 1.5; color: var(--text-soft); }
+.step-text strong { color: var(--text-primary); font-weight: 600; }
 .btn {
   display: inline-block;
-  background: var(--y);
-  color: var(--k);
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  padding: 16px 40px;
-  border-radius: 8px;
+  background: var(--bg-rupture);
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 15px 30px;
+  border-radius: var(--radius-md);
   text-decoration: none;
-  transition: background 0.2s;
+  transition: var(--transition);
 }
-.btn:hover { background: #e6b800; }
+.btn:hover { transform: translateY(-1px); background: #2A2926; }
+.btn:focus-visible, .footer-note a:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
 .footer-note {
   margin-top: 32px;
-  font-size: 13px;
-  color: #666;
+  font-size: 14px;
+  color: var(--text-soft);
 }
-.footer-note a { color: var(--y); text-decoration: none; }
+.footer-note a { color: var(--text-primary); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* ── FINITION TÉLÉPHONE (04/12/2026) : coupures de titres, zones de toucher, texte courant à 15 px mini ── */
+@media (max-width: 767px) {
+  h1 { text-wrap: balance; }
+  .btn { display: block; width: 100%; max-width: 440px; text-align: center; padding: 16px 24px; font-size: 16px; }
+  .footer-note { font-size: 15px; }
+}
 </style>
-<link rel="stylesheet" href="/audience.css">
 <script src="/audience.js" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link rel="stylesheet" href="/site-footer.css"><style>body > footer.smf{align-self:stretch;margin:48px -20px -32px;}</style><script src="/site-footer.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link rel="stylesheet" href="/site-footer.css"><style>body > footer.smf{align-self:stretch;margin:48px -20px -32px;}</style>
 </head>
 <body>
 
 <div class="check">
-  <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#121211" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="20 6 9 17 4 12"></polyline>
   </svg>
 </div>
@@ -126,7 +189,7 @@ h1 em { color: var(--y); font-style: normal; }
 <div class="steps">
   <div class="step">
     <div class="step-num">1</div>
-    <div class="step-text"><strong>Ouvre ta boîte mail.</strong> Ton invitation arrive dans les prochaines minutes. <span style="color:#F5C400;">Regarde aussi dans tes indésirables.</span></div>
+    <div class="step-text"><strong>Ouvre ta boîte mail.</strong> Ton invitation arrive dans les prochaines minutes. <span style="color:#121211;font-weight:600;">Regarde aussi dans tes indésirables.</span></div>
   </div>
   <div class="step">
     <div class="step-num">2</div>
@@ -140,7 +203,7 @@ h1 em { color: var(--y); font-style: normal; }
 
 <a href="https://app.so-miam.com" class="btn">Accéder à Gusto &rarr;</a>
 
-<p class="footer-note">Un souci ? Écris-nous à <a href="mailto:support.somiam@gmail.com">support.somiam@gmail.com</a></p>
+<p class="footer-note">Un souci ? Écris-nous à <a href="mailto:thomas@so-miam.com">thomas@so-miam.com</a></p>
 
 <footer class="smf">
   <div class="smf-inner">
@@ -191,7 +254,6 @@ h1 em { color: var(--y); font-style: normal; }
         <a href="/cgv">CGV</a>
         <a href="/cgu">CGU</a>
         <a href="/politique-confidentialite">Confidentialité</a>
-        <a href="/politique-confidentialite" data-smf-cookies>Gérer les cookies</a>
       </span>
     </div>
   </div>

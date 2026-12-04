@@ -46,7 +46,7 @@ if (affiliateCode) {
     trialButton.dataset.checkout = '';
     trialButton.innerHTML = '<span class="hero-desktop-copy">Démarrer mes 14 jours gratuits ↗</span><span class="hero-mobile-copy">Essayer 14 jours gratuitement</span>';
     const small = link.nextElementSibling;
-    if (small?.classList.contains('small')) small.textContent = 'Puis 69 € HT/mois · Sans engagement';
+    if (small?.classList.contains('small')) small.textContent = 'Puis 69 € par mois · Sans engagement';
     link.replaceWith(trialButton);
   });
   document.querySelectorAll('[data-recette-diagnostic]').forEach(link => { link.href = 'https://app.so-miam.com/partenaires/diagnostic?ref=' + encodeURIComponent(affiliateCode); });
@@ -56,7 +56,7 @@ if (affiliateCode) {
     diagnosticLink.href = 'https://app.so-miam.com/partenaires/diagnostic?ref=' + encodeURIComponent(affiliateCode);
     diagnosticLink.textContent = 'Réserver mon diagnostic ↗';
     trialButton.before(diagnosticLink);
-    trialButton.textContent = 'Essayer Gusto · puis 69 € HT/mois';
+    trialButton.textContent = 'Essayer Gusto · puis 69 € par mois';
   });
   const description = document.createElement('p');
   description.className = 'affiliate-description';

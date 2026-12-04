@@ -4,40 +4,100 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CGV — So MIAM</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --y:#F5C400; --k:#111111; --cr:#FFF8E7; --g1:#444; --g2:#888; --w:#fff; }
+:root {
+  /* Couleurs (rôles, pas noms de couleur) */
+  --bg-primary: #FFF8E7;
+  --bg-secondary: #FCFCFC;
+  --bg-rupture: #121211;
+  --bg-rupture-cle: #F5C403;
+  --text-primary: #121211;
+  --text-soft: #4A463E;
+  --text-inverse: #FFF8E7;
+  --accent: #F5C403;
+  --success: #1A7A4A;
+  --error: #C0392B;
+
+  /* Typographie */
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+
+  /* Échelle typo (mobile-first) */
+  --fs-h1: 2.75rem;
+  --fs-h2: 2.125rem;
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-caption: 0.75rem;
+
+  /* Échelle d'espacement (multiples de 4px) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-section: 3.25rem;
+
+  /* Rayons et bordures */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border-subtle: 1px solid rgba(0,0,0,0.08);
+
+  /* Ombre, transitions */
+  --shadow-soft: 0 2px 12px rgba(0,0,0,0.04);
+  --transition: 0.2s ease;
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 4.5rem;
+    --fs-h2: 3.25rem;
+    --fs-h3: 1.5rem;
+    --fs-body: 1.125rem;
+    --space-section: 5rem;
+  }
+}
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'DM Sans',sans-serif; background:var(--cr); color:var(--k); }
-nav { position:fixed; top:0; left:0; right:0; z-index:100; background:var(--k); height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 48px; }
-.nav-logo { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:#fff; letter-spacing:1px; text-decoration:none; }
-.nav-logo span { color:var(--y); }
-.nav-back { font-size:13px; color:var(--g2); text-decoration:none; transition:color .2s; }
-.nav-back:hover { color:var(--y); }
-.page { max-width:760px; margin:0 auto; padding:120px 24px 80px; }
-.page-label { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--y); margin-bottom:16px; }
-h1 { font-family:'Syne',sans-serif; font-size:40px; font-weight:800; color:var(--k); line-height:1.1; margin-bottom:48px; }
-h2 { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--k); margin:36px 0 12px; }
-h3 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--k); margin:20px 0 8px; }
-p { font-size:15px; color:var(--g1); line-height:1.75; margin-bottom:12px; font-weight:300; }
-ul { margin:8px 0 16px 20px; }
-ul li { font-size:15px; color:var(--g1); line-height:1.75; font-weight:300; margin-bottom:4px; }
-a { color:var(--k); font-weight:500; }
-footer { background:var(--k); padding:24px 48px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
-.footer-logo { font-family:'Syne',sans-serif; font-size:15px; font-weight:800; color:#fff; }
-.footer-logo span { color:var(--y); }
-.footer-links { display:flex; gap:20px; flex-wrap:wrap; }
-.footer-links a { font-size:12px; color:var(--g2); text-decoration:none; }
-.footer-links a:hover { color:#fff; }
-@media(max-width:768px){ nav{padding:0 16px;} h1{font-size:28px;margin-bottom:32px;} h2{font-size:16px;margin:28px 0 10px;} h3{font-size:14px;margin:16px 0 6px;} p{font-size:14px;overflow-wrap:break-word;word-break:break-word;} ul li{font-size:14px;} .page{padding:96px 16px 56px;} footer{padding:20px 16px; flex-direction:column; align-items:flex-start;} .footer-links{gap:12px;} .footer-links a{font-size:13px;padding:4px 0;min-height:44px;display:inline-flex;align-items:center;} .subfooter{padding:12px 16px;gap:10px;flex-direction:column;align-items:flex-start;} .subfooter a{font-size:12px;padding:4px 0;min-height:44px;display:inline-flex;align-items:center;} }
-.subfooter{background:#0A0A0A;padding:16px 48px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;border-top:1px solid rgba(255,255,255,0.04);}
-.subfooter a{font-size:11px;color:#555;text-decoration:none;transition:color 0.2s;}
-.subfooter a:hover{color:#888;}
-.subfooter-copy{font-size:11px;color:#333;}
+html { -webkit-text-size-adjust:100%; }
+body { font-family:var(--font-body); font-size:var(--fs-body); line-height:1.6; background:var(--bg-primary); color:var(--text-primary); -webkit-font-smoothing:antialiased; }
+
+/* En-tête */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; background:var(--bg-primary); border-bottom:var(--border-subtle); }
+.nav-logo { font-family:var(--font-display); font-size:22px; font-weight:400; line-height:1; text-transform:uppercase; letter-spacing:1px; color:var(--text-primary); text-decoration:none; }
+.nav-logo span { color:inherit; }
+.nav-back { font-size:15px; font-weight:500; color:var(--text-primary); text-decoration:none; transition:color var(--transition); }
+.nav-back:hover { color:var(--text-soft); }
+.nav-logo:focus-visible, .nav-back:focus-visible, .page a:focus-visible { outline:2px solid var(--text-primary); outline-offset:3px; }
+
+/* Colonne de lecture (règles limitées à .page : le pied de page garde son habillage figé) */
+.page { max-width:720px; margin:0 auto; padding:calc(64px + var(--space-section)) 24px var(--space-section); }
+.page-label { font-size:var(--fs-caption); font-weight:600; letter-spacing:3px; line-height:1.5; text-transform:uppercase; color:var(--text-soft); margin-bottom:var(--space-md); }
+.page h1 { font-family:var(--font-display); font-weight:400; font-size:var(--fs-h2); line-height:1; text-transform:uppercase; letter-spacing:.5px; color:var(--text-primary); margin-bottom:var(--space-xl); overflow-wrap:break-word; }
+.page h1::after { content:""; display:block; width:56px; height:7px; background:var(--accent); margin-top:var(--space-md); }
+.page .updated { font-size:14px; color:var(--text-soft); margin-top:calc(-1 * var(--space-lg)); margin-bottom:var(--space-xl); }
+.page h2 { font-family:var(--font-display); font-weight:400; font-size:var(--fs-h3); line-height:1.2; text-transform:uppercase; letter-spacing:.5px; color:var(--text-primary); margin:var(--space-xl) 0 12px; }
+.page h3 { font-family:var(--font-body); font-size:var(--fs-body); font-weight:600; line-height:1.4; color:var(--text-primary); margin:var(--space-lg) 0 var(--space-sm); }
+.page p { color:var(--text-soft); margin-bottom:12px; overflow-wrap:break-word; }
+.page ul { margin:8px 0 16px 20px; }
+.page li { color:var(--text-soft); margin-bottom:4px; }
+.page strong { color:var(--text-primary); font-weight:600; }
+.page a { color:var(--text-primary); font-weight:500; text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:3px; transition:text-decoration-color var(--transition); overflow-wrap:anywhere; }
+.page a:hover { text-decoration-color:var(--text-primary); }
+.page .highlight { background:var(--bg-secondary); border:var(--border-subtle); border-left:3px solid var(--accent); border-radius:var(--radius-md); padding:20px 24px; margin:24px 0; font-weight:500; color:var(--text-primary); }
+
+@media (max-width:768px) {
+  nav { padding:0 16px; }
+  .page { padding-left:16px; padding-right:16px; }
+  .page .highlight { padding:16px; }
+}
+/* ── FINITION TÉLÉPHONE (04/12/2026) : coupures de titres, zones de toucher, texte courant à 15 px mini ── */
+@media (max-width:768px) {
+  .page h1 { text-wrap:balance; line-height:1.08; }
+  .page .updated { font-size:15px; }
+}
 </style>
-<link rel="stylesheet" href="/audience.css">
 <script src="/audience.js" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link rel="stylesheet" href="/site-footer.css"><script src="/site-footer.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link rel="stylesheet" href="/site-footer.css">
 </head>
 <body>
 <nav>
@@ -50,7 +110,7 @@ footer { background:var(--k); padding:24px 48px; display:flex; align-items:cente
   <h1>Conditions générales de vente</h1>
 
   <h2>Article 1 — Objet</h2>
-  <p>Les présentes conditions générales de vente régissent les prestations professionnelles de communication digitale proposées par So MEDIA aux restaurants (B2B), la vente de la formation en ligne « La Recette So MIAM », et l'accès à la communauté privée associée. Toute commande implique l'adhésion pleine et entière aux présentes CGV.</p>
+  <p>Les présentes conditions générales de vente régissent les prestations professionnelles de communication digitale proposées par So MEDIA aux restaurants (B2B), la vente de l'accompagnement « La Recette So MIAM » avec l'accès à la communauté privée associée, et l'abonnement au logiciel Gusto. So MEDIA s'adresse à des professionnels : tous les prix s'entendent hors taxes. Toute commande implique l'adhésion pleine et entière aux présentes CGV.</p>
 
   <h2>Article 2 — Prestations d'agence So MIAM (B2B)</h2>
   <h3>2.1 Services proposés</h3>
@@ -66,7 +126,7 @@ footer { background:var(--k); padding:24px 48px; display:flex; align-items:cente
   </ul>
 
   <h3>2.2 Prix</h3>
-  <p>Les prix sont indiqués en euros, hors taxes (HT). Paiement uniquement via Stripe. Possibilité de paiement en plusieurs fois sous conditions.</p>
+  <p>Les prix sont indiqués en euros. Paiement uniquement via Stripe. Possibilité de paiement en plusieurs fois sous conditions.</p>
 
   <h3>2.3 Modalités d'exécution</h3>
   <p>Les prestations débutent 7 jours après réception des photos du shooting initial (ou à la date convenue contractuellement).</p>
@@ -87,27 +147,43 @@ footer { background:var(--k); padding:24px 48px; display:flex; align-items:cente
   <h3>2.7 Obligations de So MEDIA</h3>
   <p>Obligation de moyens et non de résultat. So MEDIA garantit la mise en œuvre de tout son savoir-faire pour obtenir des résultats, ainsi que la confidentialité totale des données et informations du restaurant.</p>
 
-  <h2>Article 3 — Formation "La Recette So MIAM"</h2>
+  <h2>Article 3 — Accompagnement « La Recette So MIAM »</h2>
   <h3>3.1 Description</h3>
-  <p>Il s'agit d'une formation en ligne permettant aux restaurateurs d'apprendre à gérer leur communication digitale. Elle inclut un accès à vie aux modules vidéo, des mises à jour futures, et l'accès à la communauté privée.</p>
+  <p>Il s'agit d'un accompagnement de 90 jours qui montre aux restaurateurs comment appliquer eux-mêmes la méthode de l'agence So MIAM, à l'aide du logiciel Gusto. Il inclut un accès à vie aux modules vidéo, les mises à jour futures, l'accès à la communauté privée dans Gusto et 3 mois d'abonnement à Gusto offerts.</p>
 
   <h3>3.2 Prix et paiement</h3>
-  <p>Les prix sont indiqués en euros, hors taxes (HT). Paiement via Stripe avec possibilité de paiement en plusieurs fois.</p>
+  <p>Les prix sont indiqués en euros. Paiement via Stripe avec possibilité de paiement en plusieurs fois.</p>
 
   <h3>3.3 Délai de rétractation</h3>
-  <p>Conformément à la loi : 14 jours de rétractation pour la formation, sauf renonciation expresse si le client accède immédiatement aux contenus (option fournie via Systeme.io).</p>
+  <p>Le client dispose de 14 jours à compter du paiement pour se rétracter, sans avoir à donner de raison, en écrivant à thomas@so-miam.com.</p>
 
   <h3>3.4 Accès</h3>
   <p>L'accès est instantané après le paiement. Le client reçoit des identifiants uniques et personnels.</p>
 
-  <h3>3.5 Remboursement</h3>
-  <p>En cas d'exercice du droit de rétractation dans les 14 jours : remboursement intégral via Stripe. Passé ce délai, aucun remboursement.</p>
+  <h3>3.5 Remboursement et garantie</h3>
+  <p>En cas de rétractation dans les 14 jours : remboursement intégral via Stripe.</p>
+  <p>Garantie, en deux temps :</p>
+  <ul>
+    <li>L'accompagnement dure 90 jours. Si le client a mis en place ce qui lui a été montré et n'a pas obtenu les résultats espérés, So MEDIA l'accompagne 3 mois de plus, sans frais supplémentaires.</li>
+    <li>Si, à la fin de ces 3 mois supplémentaires, les résultats ne sont toujours pas là, So MEDIA rembourse intégralement le prix de La Recette So MIAM, via Stripe.</li>
+  </ul>
+  <p>La demande se fait par écrit à thomas@so-miam.com.</p>
 
-  <h2>Article 4 — Données personnelles</h2>
-  <p>La politique complète figure dans la <a href="/politique-confidentialite">Politique de confidentialité</a>. Stripe gère la sécurité des paiements. Systeme.io gère la plateforme de formation.</p>
+  <h2>Article 4 — Abonnement Gusto</h2>
+  <h3>4.1 Description</h3>
+  <p>Gusto est un logiciel en ligne édité par So MEDIA, qui aide le restaurateur à gérer sa communication : création de posts pour les réseaux sociaux, réponses aux avis Google, calendrier de publication, communauté privée.</p>
+  <h3>4.2 Prix et essai</h3>
+  <p>L'abonnement est de 69 € par mois, après 14 jours d'essai gratuits. Une carte bancaire est demandée à l'inscription. Sans annulation avant la fin de l'essai, l'abonnement démarre et le premier paiement est prélevé via Stripe. Les clients de La Recette So MIAM bénéficient de 3 mois offerts.</p>
+  <h3>4.3 Durée et résiliation</h3>
+  <p>L'abonnement est mensuel, sans engagement, renouvelé chaque mois. Le client peut l'arrêter à tout moment depuis son compte ou en écrivant à thomas@so-miam.com. L'arrêt prend effet à la fin du mois déjà payé ; le mois en cours n'est pas remboursé.</p>
+  <h3>4.4 Utilisation</h3>
+  <p>Les règles d'utilisation de Gusto figurent dans les <a href="/cgu">Conditions générales d'utilisation</a>. Le client reste responsable des contenus qu'il publie avec Gusto.</p>
 
-  <h2>Article 5 — Droit applicable / Litiges</h2>
-  <p>Les présentes CGV sont soumises au droit français. Tout litige non résolu à l'amiable sera porté devant les tribunaux compétents.</p>
+  <h2>Article 5 — Données personnelles</h2>
+  <p>La politique complète figure dans la <a href="/politique-confidentialite">Politique de confidentialité</a>. Stripe gère la sécurité des paiements.</p>
+
+  <h2>Article 6 — Droit applicable / Litiges</h2>
+  <p>Les présentes CGV sont soumises au droit français. Tout litige non résolu à l'amiable sera porté devant le tribunal de commerce de Lille Métropole.</p>
 </div>
 
 <footer class="smf">
@@ -159,7 +235,6 @@ footer { background:var(--k); padding:24px 48px; display:flex; align-items:cente
         <a href="/cgv">CGV</a>
         <a href="/cgu">CGU</a>
         <a href="/politique-confidentialite">Confidentialité</a>
-        <a href="/politique-confidentialite" data-smf-cookies>Gérer les cookies</a>
       </span>
     </div>
   </div>

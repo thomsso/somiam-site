@@ -1,13 +1,11 @@
-// Page-specific presentation; shared audience files have unrelated pending changes.
+// Mesure d'audience des pages Gusto (Google Analytics + pixel Meta).
 (() => {
   'use strict';
   const measurementId = 'G-HJNNL9B0CF';
   const pixelId = '1536675787597678';
   const consentKey = 'somiam-audience-consent-v1';
-  const consentLifetime = 180 * 24 * 60 * 60 * 1000;
   let started = false;
   let pixelStarted = false;
-  let previousFocus;
 
   function readSaved() {
     try {
@@ -85,61 +83,8 @@
     document.head.append(script);
   }
 
-  const banner = document.createElement('section');
-  banner.id = 'audience-consent';
-  banner.setAttribute('aria-label', 'Choix de mesure d’audience');
-  banner.hidden = true;
-  banner.innerHTML = `<p>Des cookies Google Analytics et Meta pour mesurer les visites et nos publicités ? <a href="/politique-confidentialite">En savoir plus</a>.<span class="audience-more"> Choix modifiable à tout moment.</span></p><div class="audience-actions"><button type="button" data-choice="refused">Refuser</button><button type="button" data-choice="accepted">Accepter</button></div>`;
-  const preferences = document.createElement('div');
-  preferences.className = 'audience-preferences';
-  const settingsButton = document.createElement('button');
-  settingsButton.type = 'button';
-  settingsButton.textContent = 'Gérer les cookies';
-  settingsButton.setAttribute('aria-controls', banner.id);
-  settingsButton.setAttribute('aria-expanded', 'false');
-  preferences.append(settingsButton);
-  document.body.append(preferences, banner);
-
-  function showChoices(focus) {
-    banner.hidden = false;
-    settingsButton.setAttribute('aria-expanded', 'true');
-    if (focus) {
-      previousFocus = document.activeElement;
-      banner.querySelector('button').focus();
-    }
-  }
-  settingsButton.addEventListener('click', () => showChoices(true));
-  banner.addEventListener('click', (event) => {
-    const choice = event.target.closest('button[data-choice]')?.dataset.choice;
-    if (!choice) return;
-    try {
-      localStorage.setItem(consentKey, JSON.stringify({ choice, meta: choice === 'accepted', expires: Date.now() + consentLifetime }));
-    } catch { /* Honor the choice for this page even without persistence. */ }
-    banner.hidden = true;
-    settingsButton.setAttribute('aria-expanded', 'false');
-    (previousFocus || settingsButton).focus({ preventScroll: true });
-    if (choice === 'accepted') { startAnalytics(); startPixel(); }
-    else {
-      window[`ga-disable-${measurementId}`] = true;
-      clearAnalyticsCookies();
-      // Unload the tags completely after withdrawal; no cookieless pings.
-      if (started || pixelStarted) location.reload();
-    }
-  });
-  window.addEventListener('storage', (event) => {
-    if (event.key !== consentKey && event.key !== null) return;
-    if (readChoice() !== 'accepted') {
-      window[`ga-disable-${measurementId}`] = true;
-      clearAnalyticsCookies();
-      if (started || pixelStarted) location.reload();
-    }
-  });
-  if (readChoice() === 'accepted') {
-    startAnalytics();
-    if (metaAccepted()) startPixel(); else showChoices(false);
-  } else {
-    window[`ga-disable-${measurementId}`] = true;
-    clearAnalyticsCookies();
-    if (!readChoice()) showChoices(false);
-  }
+  // Plus de bandeau ni de lien « Gérer les cookies » : Google Analytics et le pixel Meta démarrent
+  // pour tous les visiteurs (décision de Thomas, 04/12/2026).
+  startAnalytics();
+  startPixel();
 })();

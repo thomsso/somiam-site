@@ -2,9 +2,7 @@
   'use strict';
   const measurementId = 'G-HJNNL9B0CF';
   const consentKey = 'somiam-audience-consent-v1';
-  const consentLifetime = 180 * 24 * 60 * 60 * 1000;
   let started = false;
-  let previousFocus;
 
   function readChoice() {
     try {
@@ -61,59 +59,7 @@
     document.head.append(script);
   }
 
-  const banner = document.createElement('section');
-  banner.id = 'audience-consent';
-  banner.setAttribute('aria-label', 'Choix de mesure d’audience');
-  banner.hidden = true;
-  banner.innerHTML = `<div><strong>Mesure d’audience</strong><p>Avec ton accord, Google Analytics nous aide à comprendre les visites et les pages consultées. Tu peux refuser ou changer d’avis à tout moment.</p><a href="/politique-confidentialite">En savoir plus</a></div><div class="audience-actions"><button type="button" data-choice="refused">Refuser</button><button type="button" data-choice="accepted">Accepter</button></div>`;
-  const preferences = document.createElement('div');
-  preferences.className = 'audience-preferences';
-  const settingsButton = document.createElement('button');
-  settingsButton.type = 'button';
-  settingsButton.textContent = 'Gérer les cookies';
-  settingsButton.setAttribute('aria-controls', banner.id);
-  settingsButton.setAttribute('aria-expanded', 'false');
-  preferences.append(settingsButton);
-  document.body.append(preferences, banner);
-
-  function showChoices(focus) {
-    banner.hidden = false;
-    settingsButton.setAttribute('aria-expanded', 'true');
-    if (focus) {
-      previousFocus = document.activeElement;
-      banner.querySelector('button').focus();
-    }
-  }
-  settingsButton.addEventListener('click', () => showChoices(true));
-  banner.addEventListener('click', (event) => {
-    const choice = event.target.closest('button[data-choice]')?.dataset.choice;
-    if (!choice) return;
-    try {
-      localStorage.setItem(consentKey, JSON.stringify({ choice, expires: Date.now() + consentLifetime }));
-    } catch { /* Honor the choice for this page even without persistence. */ }
-    banner.hidden = true;
-    settingsButton.setAttribute('aria-expanded', 'false');
-    (previousFocus || settingsButton).focus({ preventScroll: true });
-    if (choice === 'accepted') startAnalytics();
-    else {
-      window[`ga-disable-${measurementId}`] = true;
-      clearAnalyticsCookies();
-      // Unload the tag completely after withdrawal; no cookieless pings.
-      if (started) location.reload();
-    }
-  });
-  window.addEventListener('storage', (event) => {
-    if (event.key !== consentKey && event.key !== null) return;
-    if (readChoice() !== 'accepted') {
-      window[`ga-disable-${measurementId}`] = true;
-      clearAnalyticsCookies();
-      if (started) location.reload();
-    }
-  });
-  if (readChoice() === 'accepted') startAnalytics();
-  else {
-    window[`ga-disable-${measurementId}`] = true;
-    clearAnalyticsCookies();
-    if (!readChoice()) showChoices(false);
-  }
+  // Plus de bandeau ni de lien « Gérer les cookies » : la mesure démarre pour tous les visiteurs
+  // (décision de Thomas, 04/12/2026).
+  startAnalytics();
 })();
