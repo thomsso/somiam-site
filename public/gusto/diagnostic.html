@@ -405,8 +405,8 @@ input[aria-invalid=true]{border-color:var(--rouge)}
     };
   }
   function attente() {
-    montrer('resultat', `<h2>C'est noté.</h2><p>Ton diagnostic part par e-mail demain. Si tu veux avancer tout de suite, réserve un appel de découverte : on regarde ton restaurant ensemble, en visio. Offert, sans obligation d'achat.</p>
-      <a class="second" href="${APPEL}" target="_blank" rel="noopener">Réserver un appel de découverte avec Thomas</a>`,
+    montrer('resultat', `<h2>C'est noté.</h2><p>Ton diagnostic part par e-mail demain. Si tu veux avancer tout de suite, réserve ton diagnostic offert avec Thomas : on regarde ton restaurant ensemble, en visio. Sans obligation d'achat.</p>
+      <a class="second" href="${APPEL}" target="_blank" rel="noopener">Réserver un diagnostic offert avec Thomas</a>`,
       `<a class="cta" href="/gusto">Découvrir Gusto</a>`, null);
   }
 
@@ -451,7 +451,7 @@ input[aria-invalid=true]{border-color:var(--rouge)}
         <ol class="plan">${r.actions.map((a) => `<li>${esc(a.text)}</li>`).join('')}</ol>
         ${r.lockedActions ? `<div class="verrou" aria-hidden="true">${'<i></i>'.repeat(r.lockedActions)}</div><p class="petit">${r.lockedActions} action${r.lockedActions > 1 ? 's' : ''} de plus dans ton plan complet, visible dès que ton essai démarre.</p>` : ''}</div>
       <div class="bloc"><h3>Tu préfères en parler ?</h3><p style="font-size:14px">Thomas regarde ton diagnostic avec toi, en visio. Offert, sans obligation d'achat.</p>
-        <a class="second" id="appel" href="${APPEL}" target="_blank" rel="noopener">Réserver un appel de découverte avec Thomas</a></div>`,
+        <a class="second" id="appel" href="${APPEL}" target="_blank" rel="noopener">Réserver un diagnostic offert avec Thomas</a></div>`,
       `<button class="cta" id="essai" type="button">Lancer Gusto sur mon restaurant</button><p class="petit">14 jours gratuits · puis 69 €/mois · sans engagement</p>`, null);
     document.getElementById('essai').onclick = paiement;
     document.getElementById('appel').onclick = () => suivi('diagnostic_appel');
