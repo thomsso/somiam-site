@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/gusto-consent.css">
 <link rel="stylesheet" href="/site-footer.css">
 <style>
 /* Une colonne de récit, alignée à gauche, une idée par écran. Nuit et papier alternent ; le jaune ne sert qu'au bouton, à Gusto et aux mots du récit sur fond nuit. */
@@ -167,6 +166,34 @@ h2{font-size:clamp(34px,4.4vw,60px);line-height:1.03}
 .faits b{font-weight:700}
 .preuve .note{grid-column:1/-1;margin-top:8px}
 
+/* calcul */
+.vers-calcul{display:block;margin-top:26px;padding-top:18px;border-top:1px solid var(--filet-nuit);font-weight:700;font-size:17px;text-decoration:none;max-width:30em}
+.vers-calcul span{display:block;font-weight:500;color:var(--jaune);text-decoration:underline;text-underline-offset:4px}
+.salle{margin:30px 0 8px}
+.salle img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.salle figcaption{font-family:var(--recit);font-style:italic;font-size:20px;line-height:1.25;margin-top:10px}
+.calcul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;margin-top:52px;align-items:start}
+.reglages label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;font-size:18px;margin-top:30px}
+.reglages label:first-child{margin-top:0}
+.reglages output{font-family:var(--titre);font-weight:700;font-size:26px;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reglages input[type=range]{width:100%;height:36px;margin:6px 0 0;accent-color:var(--encre);cursor:pointer}
+.reglages input[type=range]:focus-visible{outline:3px solid var(--encre);outline-offset:4px;border-radius:4px}
+.reglages .note{margin-top:14px}
+.resultat{background:var(--nuit);color:var(--papier);border-radius:14px;padding:32px}
+.resultat .seuil{font-family:var(--titre);font-weight:700;font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.02em}
+.resultat .seuil b{color:var(--jaune);font-weight:700;white-space:nowrap}
+.barres{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.jauge-c{display:grid;grid-template-columns:120px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:15px;color:var(--pale)}
+.jauge-c i{display:block;height:10px;border-radius:5px;background:var(--filet-nuit)}
+.jauge-c i b{display:block;height:10px;border-radius:5px;background:var(--pale);transition:width .25s ease}
+.jauge-c.plein i b{background:var(--jaune)}
+.jauge-c em{font-style:normal;text-align:right;font-weight:700;color:var(--papier);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reste-titre{margin-top:28px;padding-top:22px;border-top:1px solid var(--filet-nuit);font-size:16px;color:var(--pale)}
+.reste{font-family:var(--titre);font-weight:800;font-size:clamp(56px,7vw,84px);line-height:1;letter-spacing:-.04em;color:var(--jaune);white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:4px}
+.resultat .bouton{display:block;text-align:center;margin-top:26px}
+.resultat .note{margin-top:14px;color:var(--pale)}
+.prix .note a{color:inherit}
+
 /* 8. pas seul */
 .rangs{margin-top:48px;border-top:1px solid var(--filet)}
 .rang{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:48px;padding:26px 0 28px;border-bottom:1px solid var(--filet);align-items:baseline}
@@ -227,6 +254,9 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
   .haut figure img{height:420px}
   .portrait{position:static;max-width:320px}
   .apres-scene,.demo .suite,.deux{grid-template-columns:minmax(0,1fr);gap:22px}
+  .calcul{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:36px}
+  .resultat{padding:24px 20px}
+  .jauge-c{grid-template-columns:104px minmax(0,1fr) 66px}
   .apres-scene{margin-top:44px}
   .deux{gap:44px}
   .fiche{max-width:380px}
@@ -248,7 +278,7 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
   html{scroll-behavior:auto}
   .curseur,.fiche.joue .jauge i b,.etape.on .faux-bouton,.etape.on .valide .ok,.etape.on .valide small{animation:none}
   .etape{opacity:1}
-  .bouton{transition:none}
+  .bouton,.jauge-c i b{transition:none}
 }
 </style>
 </head>
@@ -257,7 +287,7 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
 <header class="barre">
   <div class="w">
     <a class="marque" href="/gusto" aria-label="Gusto, accueil">Gusto</a>
-    <a class="bouton" href="/gusto/diagnostic">Faire mon diagnostic gratuit</a>
+    <a class="bouton" href="/gusto/diagnostic">Tester ma visibilité sur Google</a>
   </div>
 </header>
 
@@ -271,8 +301,9 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
       <p class="grand">Avant de pousser ta porte, ils ont regardé ta fiche Google et ton Instagram. S'ils n'y voient rien qui donne faim, ils réservent ailleurs.</p>
       <p class="gusto-ligne second"><b>Gusto</b>, c'est ton coéquipier pour y être chaque semaine, en moins d'une heure. Tu envoies tes photos, il prépare, tu valides.</p>
       <div class="action">
-        <a class="bouton" href="/gusto/diagnostic">Faire mon diagnostic gratuit</a>
-        <p class="sous-bouton">Gratuit. Ensuite 14 jours d'essai, puis 69&nbsp;€ HT par mois, sans engagement.</p>
+        <a class="bouton" href="/gusto/diagnostic">Tester ma visibilité sur Google</a>
+        <p class="sous-bouton">Gratuit, 30 secondes. Ensuite 14 jours d'essai, puis 69&nbsp;€ par mois, sans engagement.</p>
+        <a class="vers-calcul" href="#gain">Gusto est remboursé dès 2 tables par mois. <span>Fais le calcul avec tes chiffres</span></a>
       </div>
     </div>
     <figure>
@@ -291,9 +322,15 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
     </figure>
     <div class="colonne">
       <h2>Salut, c'est <span class="it">Thomas.</span></h2>
-      <p class="grand">Mon meilleur ami choisit ses restaurants sur Instagram. Pas de photo qui donne faim, il n'y va pas. Même quand les avis sont bons.</p>
-      <p>C'est en le regardant faire que j'ai compris. Il y a plein de très bons restaurants, tenus par des passionnés, qui perdent des clients sans jamais les avoir vus.</p>
-      <p>Depuis, je ne fais plus que ça : remplir des restaurants. Avec So MIAM, on en a accompagné plus de 200. Et chaque semaine, au téléphone, des restaurateurs me disent les trois mêmes phrases.</p>
+      <p class="grand">Mon premier client restaurateur m'invite à manger chez lui. Cuisine orientale. Un feu d'artifice dans la bouche.</p>
+      <p class="grand">Je lève les yeux. La salle est vide.</p>
+      <figure class="salle">
+        <img src="/images/histoire/salle-vide-premier-client-960.webp" alt="Une salle de restaurant aux tables dressées, sans aucun client" loading="lazy">
+        <figcaption>La salle de mon premier client restaurateur. Les tables sont dressées. Personne.</figcaption>
+      </figure>
+      <p>Ça m'a pris aux tripes. Petit, chez moi, je me régalais pas de ouf. Le bon, c'était chez les autres. Là, le bon était dans l'assiette, et c'étaient les clients qui n'y avaient pas accès.</p>
+      <p>Et je voyais mon meilleur ami choisir ses restos sur Instagram. Pas de photos qui donnent envie&nbsp;? On n'y allait pas. Même avec de bons avis.</p>
+      <p>Alors pendant 6 ans, j'ai tout testé pour les restos. Avec So MIAM, on en a accompagné plus de 150. Et j'entends toujours les trois mêmes phrases.</p>
       <ul class="phrases">
         <li>«&nbsp;Je sais que je dois le faire.&nbsp;»</li>
         <li>«&nbsp;J'ai pas le temps.&nbsp;»</li>
@@ -394,32 +431,61 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
       </div>
     </div>
     <div class="suite">
-      <p>Pendant que tu dors, il répond à tes avis Google et tient ta fiche à jour.</p>
-      <p class="note">Exemple illustré. Rien ne part sans toi : tu valides tes posts, et tu choisis à partir de quelle note Gusto répond seul aux avis.</p>
+      <p>Si tu sais envoyer une photo sur WhatsApp, tu sais utiliser Gusto.</p>
+      <p class="note">Exemple illustré. Rien ne part sans toi : tu valides tes posts. Pendant ce temps, Gusto répond à tes avis Google à partir de la note que tu choisis.</p>
     </div>
   </div>
 </section>
 
-<!-- 7. La brasserie -->
+<!-- 7. Les résultats -->
 <section class="preuve bande nuit">
   <div class="w">
     <div>
-      <h2>Une brasserie. Un an. <span class="it">Douze mois sur douze.</span></h2>
-      <div class="enorme">+32<small>&nbsp;%</small></div>
-      <p class="sous-enorme">de réservations en un an.</p>
+      <h2>Deux fois plus de réservations <span class="it">au deuxième mois.</span></h2>
+      <div class="enorme">×2</div>
+      <p class="sous-enorme">Un restaurant, février 2026 contre février 2025.</p>
     </div>
     <div>
       <div class="mois" role="img" aria-label="Douze mois de suite au-dessus du même mois de l'année précédente, de septembre 2025 à août 2026">
         <span>S</span><span>O</span><span>N</span><span>D</span><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span>
       </div>
       <ul class="faits">
-        <li><b>22&nbsp;734 réservations</b> contre 17&nbsp;172 l'année d'avant, de septembre 2025 à août 2026.</li>
-        <li><b>Chaque mois</b> au-dessus du même mois de l'année précédente.</li>
-        <li><b>Août 2026</b> : le meilleur mois jamais enregistré dans son logiciel de réservation.</li>
-        <li>Et dans un autre restaurant, <b>deux fois plus de réservations</b> dès le deuxième mois (février 2026 contre février 2025).</li>
+        <li><b>12 mois sur 12</b> au-dessus de l'année d'avant, dans une brasserie.</li>
+        <li><b>+32&nbsp;% de réservations</b> sur l'année, dans la même brasserie.</li>
+        <li><b>Plus de 150 restaurants</b> accompagnés avec cette méthode.</li>
       </ul>
     </div>
-    <p class="note">Restaurants accompagnés par So MIAM avec la méthode que Gusto applique. Chiffres relevés dans leur logiciel de réservation. Chaque restaurant est différent : ce n'est pas une promesse de résultat.</p>
+    <p class="note">Restaurants accompagnés par So MIAM avec la méthode que Gusto applique. Réservations relevées dans leur logiciel de réservation, de septembre 2025 à août 2026 pour la brasserie. Chaque restaurant est différent : ce n'est pas une promesse de résultat.</p>
+  </div>
+</section>
+
+<!-- 7 bis. Le calcul -->
+<section class="gain bande papier-2" id="gain">
+  <div class="w">
+    <h2>Et chez toi, ça donnerait <span class="it">quoi&nbsp;?</span></h2>
+    <p class="grand" style="margin-top:22px">Mets tes chiffres. Le calcul se fait tout seul.</p>
+    <div class="calcul" data-calcul>
+      <div class="reglages">
+        <label for="c-addition"><span>L'addition moyenne d'une table</span><output data-o="addition">60&nbsp;€</output></label>
+        <input id="c-addition" type="range" min="20" max="200" step="5" value="60" data-i="addition">
+        <label for="c-marge"><span>Ta marge sur l'addition</span><output data-o="marge">65&nbsp;%</output></label>
+        <input id="c-marge" type="range" min="30" max="90" step="5" value="65" data-i="marge">
+        <label for="c-tables"><span>Tables en plus par mois</span><output data-o="tables">8</output></label>
+        <input id="c-tables" type="range" min="1" max="60" step="1" value="8" data-i="tables">
+        <p class="note">Les tables en plus, c'est ton hypothèse. 8 par mois, c'est 2 par semaine.</p>
+      </div>
+      <div class="resultat" aria-live="polite">
+        <p class="seuil">Gusto est remboursé dès <b data-o="seuil">2 tables</b> par mois.</p>
+        <div class="barres">
+          <div class="jauge-c"><span>Gusto</span><i><b data-b="cout" style="width:22%"></b></i><em>69&nbsp;€</em></div>
+          <div class="jauge-c plein"><span>Ta marge en plus</span><i><b data-b="marge" style="width:100%"></b></i><em data-o="gain">312&nbsp;€</em></div>
+        </div>
+        <p class="reste-titre">Ce qu'il te reste chaque mois</p>
+        <p class="reste" data-o="reste">+ 243&nbsp;€</p>
+        <a class="bouton" href="/gusto/diagnostic">Tester ma visibilité sur Google</a>
+        <p class="note">Calcul indicatif, pas une promesse de résultat.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -429,7 +495,7 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
     <h2>Seul devant un logiciel&nbsp;? <span class="it">Non.</span></h2>
     <div class="rangs">
       <div class="rang"><h3><span>Tous les jours</span>Gusto</h3><p>Il regarde ton restaurant, prépare ton contenu et te dit quoi faire cette semaine. À toute heure.</p></div>
-      <div class="rang"><h3><span>Derrière lui</span>La méthode So MIAM</h3><p>Gusto n'improvise pas. Il applique une méthode déjà utilisée dans plus de 200 restaurants.</p></div>
+      <div class="rang"><h3><span>Derrière lui</span>La méthode So MIAM</h3><p>Gusto n'improvise pas. Il applique une méthode déjà utilisée dans plus de 150 restaurants.</p></div>
       <div class="rang"><h3><span>Quand tu bloques</span>Des humains</h3><p>Dans Gusto, il y a une communauté. Tu y échanges avec les autres restaurateurs et avec moi. Et le support te répond.</p></div>
     </div>
   </div>
@@ -443,6 +509,7 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
       <div>
         <h3>C'est pour toi si</h3>
         <ul>
+          <li>Ta cuisine est bonne, tes avis aussi, et certains soirs la salle reste à moitié vide.</li>
           <li>Tu sais que tu dois communiquer, mais tu n'as pas le temps.</li>
           <li>Tu as un téléphone et des plats à montrer.</li>
           <li>Tu veux garder la main sur ce qui sort au nom de ton restaurant.</li>
@@ -465,12 +532,13 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
 <section class="prix bande papier" id="prix">
   <div class="w">
     <div class="colonne">
-      <h2>14 jours pour essayer. <span class="it">Sans payer.</span></h2>
-      <p class="grand">Ensuite, 69&nbsp;€ HT par mois. Sans engagement : tu arrêtes en 1 clic.</p>
+      <h2>69&nbsp;€ par mois. <span class="it">Remboursé en 2 tables.</span></h2>
+      <p class="grand">14 jours pour essayer sans payer. Sans engagement : tu arrêtes en 1 clic.</p>
       <p class="second">Ta carte est demandée au début de l'essai. Rien n'est débité pendant 14 jours.</p>
+      <p class="note">2 tables : avec une addition de 60&nbsp;€ et 65&nbsp;% de marge. <a href="#gain">Refais le calcul avec tes chiffres.</a></p>
     </div>
     <div class="ticket">
-      <div class="montant">69&nbsp;€<small> HT par mois</small></div>
+      <div class="montant">69&nbsp;€<small> par mois</small></div>
       <ul>
         <li>Tes posts, stories et Reels préparés et programmés</li>
         <li>Instagram, Facebook, TikTok et Google</li>
@@ -478,7 +546,7 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
         <li>Ton action de la semaine, déjà préparée</li>
         <li>La communauté, Thomas et le support</li>
       </ul>
-      <a class="bouton" href="/gusto/diagnostic">Faire mon diagnostic gratuit</a>
+      <a class="bouton" href="/gusto/diagnostic">Tester ma visibilité sur Google</a>
       <a class="autre" href="/gusto#tarif">ou démarrer l'essai tout de suite</a>
     </div>
   </div>
@@ -491,7 +559,7 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
     <details><summary>Est-ce que ça va vraiment me ramener des clients&nbsp;?</summary><p>Je ne te promets pas un chiffre, personne ne peut. Ce que je sais : les restaurants qui appliquent cette méthode avec régularité voient leurs réservations monter. Gusto rend cette régularité tenable quand tu n'as pas le temps.</p></details>
     <details><summary>Ça me prend combien de temps, pour de vrai&nbsp;?</summary><p>Moins d'une heure par semaine une fois installé. Le début demande un peu plus : présenter ton restaurant, relier Instagram, Facebook et ta fiche Google, envoyer tes premières photos.</p></details>
     <details><summary>Gusto publie des choses sans me demander&nbsp;?</summary><p>Non. Tu valides tes posts avant qu'ils partent. Pour les avis Google, c'est toi qui choisis à partir de quelle note Gusto répond seul.</p></details>
-    <details><summary>Je n'y connais rien aux réseaux. C'est grave&nbsp;?</summary><p>C'est fait pour ça. Zéro jargon, une seule action par semaine, et Gusto l'a déjà préparée.</p></details>
+    <details><summary>Je n'y connais rien aux réseaux. C'est grave&nbsp;?</summary><p>C'est fait pour ça. Si tu sais envoyer une photo sur WhatsApp, tu sais utiliser Gusto. Zéro jargon, une seule action par semaine, déjà préparée.</p></details>
     <details><summary>Tu m'aides personnellement&nbsp;?</summary><p>Dans la communauté, oui : tu poses ta question, je réponds, et les autres restaurateurs aussi. Le reste du temps, c'est Gusto et le support.</p></details>
     <details><summary>Et si ça ne me convient pas&nbsp;?</summary><p>Tu arrêtes en 1 clic pendant les 14 jours et tu ne paies rien. Après, c'est sans engagement : tu arrêtes quand tu veux.</p></details>
   </div>
@@ -504,11 +572,11 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
       <h2>Tes clients te jugent avant d'avoir goûté. <span class="it">Autant qu'ils voient quelque chose.</span></h2>
       <ul class="options">
         <li>Tu fermes cette page. Mardi prochain, à 23h40, tu te diras encore que tu posteras demain.</li>
-        <li>Ou tu fais le diagnostic gratuit. Gusto regarde ton restaurant et te montre où tu perds des clients. Ensuite, tu lui envoies ta première photo.</li>
+        <li>Ou tu testes ta visibilité, c'est gratuit. En 30 secondes, Gusto te montre où on te trouve sur Google autour de ton restaurant. Ensuite, tu lui envoies ta première photo.</li>
       </ul>
       <div class="action">
-        <a class="bouton" href="/gusto/diagnostic">Faire mon diagnostic gratuit</a>
-        <p class="sous-bouton">Gratuit. Ensuite 14 jours d'essai, puis 69&nbsp;€ HT par mois, sans engagement.</p>
+        <a class="bouton" href="/gusto/diagnostic">Tester ma visibilité sur Google</a>
+        <p class="sous-bouton">Gratuit, 30 secondes. Ensuite 14 jours d'essai, puis 69&nbsp;€ par mois, sans engagement.</p>
       </div>
     </div>
     <img class="perso" src="/images/gusto/poses/gusto-pouce.webp" alt="Gusto lève le pouce" width="800" height="800" loading="lazy">
@@ -564,14 +632,13 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
         <a href="/cgv">CGV</a>
         <a href="/cgu">CGU</a>
         <a href="/politique-confidentialite">Confidentialité</a>
-        <a href="/politique-confidentialite" data-smf-cookies>Gérer les cookies</a>
       </span>
     </div>
   </div>
 </footer>
 </main>
 
-<div class="fixe" data-fixe><a class="bouton" href="/gusto/diagnostic">Faire mon diagnostic gratuit</a></div>
+<div class="fixe" data-fixe><a class="bouton" href="/gusto/diagnostic">Tester ma visibilité sur Google</a></div>
 
 <script>
 (() => {
@@ -611,6 +678,33 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
     }
   }
 
+  // Calcul du gain : Gusto coûte 69 € par mois
+  const calcul = document.querySelector('[data-calcul]');
+  if (calcul) {
+    const PRIX = 69;
+    const euros = n => Math.round(n).toLocaleString('fr-FR') + '\u00a0€';
+    const i = k => Number(calcul.querySelector('[data-i="' + k + '"]').value);
+    const o = k => calcul.querySelector('[data-o="' + k + '"]');
+    const b = k => calcul.querySelector('[data-b="' + k + '"]');
+    const maj = () => {
+      const parTable = i('addition') * i('marge') / 100;
+      const gain = i('tables') * parTable;
+      const seuil = Math.ceil(PRIX / parTable);
+      const reste = gain - PRIX;
+      o('addition').textContent = euros(i('addition'));
+      o('marge').textContent = i('marge') + '\u00a0%';
+      o('tables').textContent = i('tables');
+      o('seuil').textContent = seuil + (seuil > 1 ? ' tables' : ' table');
+      o('gain').textContent = euros(gain);
+      o('reste').textContent = (reste >= 0 ? '+ ' : '− ') + euros(Math.abs(reste));
+      const max = Math.max(gain, PRIX);
+      b('cout').style.width = (PRIX / max * 100) + '%';
+      b('marge').style.width = (gain / max * 100) + '%';
+    };
+    calcul.addEventListener('input', maj);
+    maj();
+  }
+
   // Bouton fixe sur mobile : visible après le premier écran, caché sur la fin
   const fixe = document.querySelector('[data-fixe]');
   const haut = document.querySelector('[data-haut]');
@@ -623,7 +717,5 @@ details p{margin-top:12px;color:var(--encre-2);font-size:18px;max-width:40em}
   }
 })();
 </script>
-<script src="/site-footer.js" defer></script>
-<script defer src="/gusto-consent.js"></script>
 </body>
 </html>
