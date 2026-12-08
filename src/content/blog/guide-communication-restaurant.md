@@ -313,4 +313,4 @@ Pour les informations de fiche et les facteurs du classement, consulte les [expl
 
 Compare tes propres chiffres sur des périodes comparables, en distinguant réservations, couverts et dépenses. Un résultat observé ne permet pas d’isoler automatiquement l’effet d’une seule action.
 
-*Tu as des questions ? Envoie-nous un message sur [Instagram](https://www.instagram.com/so.miam) ou découvre [Gusto](https://www.so-miam.com/gusto), l'IA qui gère ta communication restaurant.*
+*Tu as des questions ? Envoie-nous un message sur [Instagram](https://www.instagram.com/somiam_fr) ou découvre [Gusto](https://www.so-miam.com/gusto), l'IA qui gère ta communication restaurant.*
