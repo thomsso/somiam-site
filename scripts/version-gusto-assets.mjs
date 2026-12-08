@@ -19,3 +19,5 @@ const homeUrl = `/assets/home-v2-${homeHash}.css`;
 writeFileSync(`public${homeUrl}`, homeCss);
 const home = readFileSync('public/index.html', 'utf8').replace(/href="\/(?:home-v2\.css|assets\/home-v2-[a-f0-9]+\.css)"/, `href="${homeUrl}"`);
 writeFileSync('public/index.html', home);
+const recette = readFileSync('public/la-recette-so-miam.html', 'utf8').replace(/href="\/(?:home-v2\.css|assets\/home-v2-[a-f0-9]+\.css)"/, `href="${homeUrl}"`);
+writeFileSync('public/la-recette-so-miam.html', recette);

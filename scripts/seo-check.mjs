@@ -18,7 +18,9 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.md'))) {
 }
 const layout = fs.readFileSync('src/layouts/BlogLayout.astro','utf8');
 assert(layout.includes("href: '/gusto'"));
-assert(layout.includes("href: 'https://recette.so-miam.com/'"));
+// Décision de Thomas du 08/12/2026 : le blog envoie vers le diagnostic offert, avec un lien vers la page La Recette So MIAM.
+assert(layout.includes("href: 'https://app.iclosed.io/e/somiam/audit'"));
+assert(layout.includes("href: '/la-recette-so-miam'"));
 assert(!/href="https:\/\/recette.so-miam.com\/"[^>]*>Essayer/.test(layout));
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('Métadonnées, offres, sitemap et régressions éditoriales connues : OK. Relecture des faits encore requise.');
