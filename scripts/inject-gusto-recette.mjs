@@ -14,7 +14,7 @@ if (!html.includes('id="recette-diagnostic"')) {
   };
   insertAfter('"mainEntity": [', blocs.faqQuestion);
   insertBefore('<a href="#tarif">Le tarif</a>', '<a href="#recette-diagnostic">La Recette</a>');
-  insertAfter('Imaginé par So MIAM et +100 restaurateurs.</p></section>', blocs.section);
+  insertAfter('Imaginé par So MIAM et +150 restaurateurs.</p></section>', blocs.section);
   insertAfter('<h2>Les réponses<br/>à tes questions.</h2><div>', blocs.faqDetails);
   writeFileSync('public/gusto.html', html);
 }
