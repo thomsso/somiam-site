@@ -555,6 +555,8 @@ main a.voie-cta--haut { display: none; }
 .hero-preuves { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; padding: 0; max-width: 520px; }
 .hero-preuves li { border: 2px solid var(--text-primary); border-radius: 12px; padding: 8px 6px; text-align: center; background: #FDFCF8; }
 .hero-preuves strong { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 400; line-height: 1.05; letter-spacing: 0.5px; }
+.hero-preuves strong small { font-family: var(--font-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0; vertical-align: 0.35em; }
+.hero-preuves abbr { text-decoration: none; }
 .hero-preuves span { display: block; font-size: 11.5px; line-height: 1.2; color: var(--text-soft); }
 .hero-bas { max-width: 520px; }
 main .hero-cta { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 56px; font-size: 17px; padding: 0 16px; }
