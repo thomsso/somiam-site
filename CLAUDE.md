@@ -21,7 +21,8 @@ Avant de commit/push toute modification d'un fichier HTML ou CSS :
 - **Un schéma `FAQPage` exige un rendu visible** de ses questions/réponses sur la page. Baliser du contenu invisible viole les guidelines Google (risque d'action manuelle). Vérifier avant d'ajouter ou de déplacer un bloc FAQ.
 - **Toute nouvelle page** → l'ajouter à `public/sitemap.xml`. Un **article de blog** est lié depuis `/blog` (automatique) : il ne va **plus** dans le pied de page.
 - **Pied de page (maquette validée par Thomas le 16/11/2026)** : contenu FIGÉ, identique sur toutes les pages (`public/*.html` + `src/layouts/BlogLayout.astro` + `src/pages/blog/index.astro`), styles dans `public/site-footer.css` (préfixe `.smf`). Ne rien y ajouter ni retirer sans l'accord de Thomas ; une modification se reporte dans les 16 fichiers.
-- Cibles à ne pas cannibaliser : la home vise « communication restaurant » (national), `/agence-communication-restaurant-lille` vise la requête locale.
+- **La Recette So MIAM passe en premier (Thomas, 08/12/2026)** : le site vise d'abord le restaurateur qui gère lui-même sa communication. Page `/la-recette-so-miam` (aucun prix, boutons vers le diagnostic offert `https://app.iclosed.io/e/somiam/audit`). Tout lien « La Recette » du site pointe vers cette page, plus vers `recette.so-miam.com` (réservé aux pubs). Les 3 pages de l'agence restent en ligne pour « Lille », hors des menus. Blog : `offer: formation` par défaut.
+- Cibles à ne pas cannibaliser : la home vise « communication restaurant » (national), `/la-recette-so-miam` vise « gérer la communication de son restaurant soi-même », `/agence-communication-restaurant-lille` vise la requête locale.
 
 ### Cloudflare
 Scrape Shield obfusque les emails du HTML servi (`[email protected]` + décodeur JS). **C'est normal, ne pas « corriger ».** Les visiteurs voient bien l'adresse une fois le script exécuté, et les blocs JSON-LD ne sont pas touchés : le signal NAP destiné à Google passe par les schémas.
