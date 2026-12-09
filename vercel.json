@@ -23,6 +23,11 @@
       "permanent": true
     },
     {
+      "source": "/histoire",
+      "destination": "/a-propos",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "so-miam.com" }],
       "destination": "https://www.so-miam.com/:path*",
