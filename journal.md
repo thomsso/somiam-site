@@ -18,7 +18,7 @@ conformes, c'était isolé sur la home.
 Effet secondaire : +151 mots de contenu réel (708 → 859).
 
 **Corrections effectuées :**
-- `LocalBusiness` : champ obligatoire `telephone` ajouté (+33699297756).
+- `LocalBusiness` : champ obligatoire `telephone` ajouté.
   Le schéma passait Fail → sans lui, aucune éligibilité aux résultats enrichis locaux
 - `Organization` : ajout d'un `contactPoint`
 - Title home : 64 → 58 car. (plus de troncature SERP)
@@ -47,7 +47,7 @@ Effet secondaire : +151 mots de contenu réel (708 → 859).
 **Points en attente :**
 - Redirection apex → www toujours en 307 : à passer en 308 dans Vercel
   (Settings → Domains → so-miam.com → status code). Impact réel faible
-- **Fiche Google Business à aligner** sur `thomas@so-miam.com` + `06 99 29 77 56`
+- **Fiche Google Business à aligner** sur `thomas@so-miam.com`
   (c'est là que le NAP pèse le plus en SEO local)
 - Home à 859 mots vs 1200-1800 chez les concurrents positionnés. Pas de bourrage :
   la piste est 2-3 études de cas chiffrées (Maison L, Café de Paris, Bouillon Pignol),
