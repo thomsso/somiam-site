@@ -226,6 +226,47 @@
 <script src="/home-v2.js" defer></script>
 <!-- Syne + DM Sans : uniquement pour le pied de page commun (site-footer.css) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link rel="stylesheet" href="/site-footer.css">
+<style>
+  /* Accueil — agence de Lille */
+  #agence { isolation: isolate; background: #fffaec; color: #16140f; font-size: 16px; line-height: 1.45; }
+  #agence + #faq { border-top: var(--border-subtle); }
+  #agence .agence-layout { width: min(1120px,90%); margin: auto; padding: clamp(34px,6vw,90px) 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%; align-items: center; }
+  #agence .agence-intro { min-width: 0; }
+  #agence small { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; font-size: 12px; }
+  #agence h2, #agence h3 { font: 400 1em/1.12 var(--font-display); text-transform: uppercase; margin: 0; }
+  #agence h2 { font-size: min(5.2vw,66px); margin-top: 20px; }
+  #agence span { position: relative; white-space: nowrap; }
+  #agence span svg { position: absolute; width: 105%; height: 24%; left: -3%; bottom: -12%; z-index: -1; }
+  #agence figure { margin: 13% 0 5%; position: relative; aspect-ratio: 1.75; }
+  #agence img { position: absolute; object-fit: cover; width: 36%; height: 83%; top: 9%; border: 4px solid white; box-shadow: 0 6px 12px #371d0b26; border-radius: 6%; transform: rotate(-9deg); left: 2%; }
+  #agence img+img { transform: rotate(8deg); left: 62%; }
+  #agence img:last-of-type { transform: rotate(-2deg); width: 39%; height: 94%; top: 0; left: 30.5%; }
+  #agence figure svg { position: absolute; width: 13%; right: 1%; top: -12%; }
+  #agence article { display: flex; gap: 22px; padding: 24px 0; }
+  #agence article+article { border-top: 1px solid #dfdacb; }
+  #agence i { width: 53px; height: 53px; flex: none; position: relative; display: grid; place-items: center; }
+  #agence i:before { content: ''; position: absolute; inset: 10% 3% 2% -2%; border-radius: 68% 42% 60% 41%; transform: rotate(-13deg); background: #ffcc0a; z-index: -1; }
+  #agence i svg { width: 72%; height: auto; transform: rotate(-6deg); }
+  #agence h3 { font-size: 30px; }
+  #agence p { margin: 7px 0 0; color: #494538; text-wrap: pretty; font-size: 17px; }
+  #agence .agence-action { padding-top: 10px; }
+  #agence a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+  #agence .agence-action>a:first-child { display: flex; background: #14130f; color: white; justify-content: center; align-items: center; gap: 16px; padding: 16px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 18px; }
+  #agence .agence-action>a:first-child:hover { background: #ffcc0a; color: black; }
+  #agence .agence-action p { text-align: center; font-size: 14px; margin: 12px 0 22px; }
+  #agence aside { font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  @media (max-width: 900px) {
+    #agence .agence-layout { display: block; max-width: 510px; }
+    #agence h2 { font-size: min(10.3vw,56px); margin-top: 14px; }
+    #agence figure { margin: 12% 0 3%; }
+    #agence article { gap: 14px; padding: 19px 0; }
+    #agence h3 { font-size: clamp(21px,6.1vw,28px); }
+    #agence p { font-size: 16px; margin-top: 5px; }
+    #agence i { width: 43px; height: 43px; }
+    #agence aside { justify-content: center; }
+    #agence img { border-width: 3px; }
+  }
+</style>
 </head>
 <body>
 
@@ -624,33 +665,36 @@
 </section>
 
 <!-- CHEMIN 1, L'AGENCE : Lille et alentours, on s'en occupe pour toi -->
-<section id="agence" class="alterne zone-agence" aria-labelledby="agence-title">
-  <div class="wrap">
-    <p class="voie-tag">À Lille et alentours</p>
-    <p class="voie-pour">L'agence : on s'en occupe pour toi</p>
-    <h2 class="section-title" id="agence-title">Tu cuisines, on s'occupe de ta <span class="mark">communication</span></h2>
-    <p class="section-sub">Séance photo et vidéo, réseaux sociaux, fiche Google, publicités Meta. Un seul interlocuteur.</p>
-
-    <h3 class="zone-sub" id="services">Ce qu'on gère pour toi</h3>
-    <ul class="service-chips">
-      <li>Séance photo</li>
-      <li>Vidéos</li>
-      <li>Réseaux sociaux</li>
-      <li>Google</li>
-      <li>Publicités Meta</li>
-      <li>Influenceurs</li>
-      <li>SMS et email</li>
-      <li>Gestion des avis</li>
-      <li>QR Code</li>
-      <li>Rapport mensuel</li>
-    </ul>
-
-    <div class="agence-contact" id="contact">
-      <h3>Ton restaurant est à Lille ou autour ?</h3>
-      <p>Tu écris à Thomas par mail. Il te répond lui-même, puis il passe te voir au restaurant. Gratuit, sans engagement.</p>
-      <a href="mailto:thomas@so-miam.com" class="btn-primary">Écrire à Thomas <span aria-hidden="true">→</span></a>
-      <p class="agence-ailleurs"><a href="/agence-communication-restaurant-lille" class="text-link">Voir comment travaille l'agence <span aria-hidden="true">→</span></a></p>
-      <p class="agence-ailleurs">Ton restaurant est ailleurs en France ? <a href="/la-recette-so-miam" class="text-link">La Recette So MIAM est faite pour toi <span aria-hidden="true">→</span></a></p>
+<section id="agence" aria-labelledby="agence-title">
+  <div class="agence-layout">
+    <div class="agence-intro">
+      <small><svg aria-hidden="true" width="16" height="20" viewBox="0 0 16 20"><path d="M8 19Q1 11 1 8a7 7 0 1 1 14 0q0 3-7 11" fill="#ffcc0a" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6"/></svg>L’agence So MIAM · Lille et alentours</small>
+      <h2 id="agence-title">Tu cuisines.<br>On donne envie<br>de <span>venir chez toi.<svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none"><path fill="#ffc600" d="M2 12Q118 -6 296 6L300 11Q148 7 5 18Z"/></svg></span></h2>
+      <figure>
+        <img src="/images/home-v2/agence-flambage.webp" loading="lazy" decoding="async" alt="Un chef flambe un plat">
+        <img src="/images/home-v2/agence-convives.webp" loading="lazy" decoding="async" alt="Deux amies rient à table">
+        <img src="/images/home-v2/agence-passe.webp" loading="lazy" decoding="async" alt="Le chef tend son plat au passe">
+        <svg aria-hidden="true" viewBox="0 0 60 50" fill="none" stroke="#ffbf00" stroke-width="6" stroke-linecap="round"><path d="M7 25L10 6M22 30L39 9M36 42L56 35"/></svg>
+      </figure>
+    </div>
+    <div id="services">
+      <article>
+        <i><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 12h6l3-5h10l3 5h6q3 0 3 3v15q0 3-3 3H6q-3 0-3-3V15q0-3 3-3Z"/><circle cx="20" cy="22" r="7"/><path d="M29 16h4"/></svg></i>
+        <div><h3>Donner faim à l’écran</h3><p>On photographie tes plats et on tourne des vidéos en cuisine, du premier geste au dressage.</p></div>
+      </article>
+      <article>
+        <i><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"><path d="M5 11h11L32 4v26l-16-7H5q-3-6 0-12ZM16 11v12M8 23l4 12h6l-4-12M36 13q4 4 0 8"/></svg></i>
+        <div><h3>Faire parler de ton resto</h3><p>On publie sur tes réseaux sociaux et on invite des influenceurs lillois à goûter ta carte pour la faire découvrir à leurs abonnés.</p></div>
+      </article>
+      <article>
+        <i><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M3 29h34M5 25a15 15 0 0 1 30 0ZM20 10V6M17 5h6M10 21q1-4 5-6M7 34h26"/></svg></i>
+        <div><h3>Remplir tes soirs creux</h3><p>Le mardi soir est calme ? On lance des pubs locales sur Instagram et Facebook. On met ta carte et ton lien de réservation en avant sur Google.</p></div>
+      </article>
+      <div class="agence-action" id="contact">
+        <a href="mailto:thomas@so-miam.com">Écrire à Thomas <svg aria-hidden="true" width="24" height="22" viewBox="0 0 24 22" stroke="#ffca00" stroke-width="2.4" fill="none"><path d="M1 11h20M13 3l8 8-8 8"/></svg></a>
+        <p>Thomas passe te voir au resto. C’est gratuit et sans engagement.</p>
+        <aside><a href="/agence-communication-restaurant-lille">Découvrir l’agence →</a><a href="/la-recette-so-miam">Hors de Lille ? Voir La Recette →</a></aside>
+      </div>
     </div>
   </div>
 </section>
