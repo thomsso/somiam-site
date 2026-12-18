@@ -496,7 +496,44 @@
       .gold .tag:before {
         background: currentColor;
       }
-      ul.included {
+      ul.plus {
+        padding-top: 48px;
+      }
+      .plus h3 {
+        font-family: var(--display, inherit);
+        font-size: clamp(24px, 5vw, 34px);
+        line-height: 1.05;
+        margin: 0 0 18px;
+      }
+      .plus ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+        display: grid;
+        gap: 10px;
+      }
+      .plus li {
+        border: 1px solid rgba(255, 248, 231, 0.18);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+      .plus li b {
+        display: block;
+        color: var(--gold);
+        font-size: 17px;
+        margin-bottom: 2px;
+      }
+      .plus a {
+        color: var(--cream);
+        font-weight: bold;
+      }
+      @media (min-width: 800px) {
+        .plus ul {
+          grid-template-columns: repeat(5, 1fr);
+        }
+      }
+      .included {
         list-style: none;
         padding: 0;
         margin: 20px 0 28px;
@@ -786,7 +823,7 @@
             <h1>Remplis tes tables<br />en <mark>1 heure par semaine</mark><br />sur ta com’</h1>
             <p>
               On te montre quoi lancer pour remplir tes services creux. Avec
-              <b>Gusto, ton assistant IA, tu programmes un mois de posts en 15 minutes.</b>
+              <b>Gusto, ton compagnon, tu programmes un mois de posts en 15 minutes.</b>
             </p>
             <a class="cta" href="https://recette.so-miam.com/"
               >Réserver mon diagnostic offert <span aria-hidden="true">↗</span></a
@@ -829,6 +866,17 @@
             </div>
             <div class="caption">Exemple illustré avec 12 publications sur 4 semaines.</div>
           </div>
+        </div>
+        <div class="wrap plus">
+          <h3>Et Gusto ne s’arrête pas aux posts.</h3>
+          <ul>
+            <li><b>Studio vidéo</b>Tu filmes, Gusto monte tes Réels.</li>
+            <li><b>Réservations</b>En direct chez toi, sans commission.</li>
+            <li><b>Carte de fidélité</b>Dans le téléphone de ton client.</li>
+            <li><b>Site web</b>Fait pour Google et les IA.</li>
+            <li><b>Visibilité sur les IA</b>Tu vois si ChatGPT cite ton restaurant.</li>
+          </ul>
+          <a href="/gusto">Voir tout ce que fait Gusto →</a>
         </div>
       </section>
       <section id="choix">
@@ -959,8 +1007,8 @@
           <div>
             <ul class="included">
               <li>
-                <b>Gusto offert pendant 3 mois</b> pour programmer tes publications du mois et répondre à tes avis
-                Google.
+                <b>Gusto offert pendant 3 mois</b> : publications, Réels montés, avis Google, réservations, carte de
+                fidélité et site web.
               </li>
               <li>Un accompagnement de 90 jours pour lancer tes premières actions et ajuster ce qui coince.</li>
               <li>
@@ -1059,7 +1107,7 @@
           <li><a class="smf-link" href="/agence-communication-restaurant-lille">Agence à Lille</a></li>
           <li><a class="smf-link" href="/meta-ads-restaurant">Publicité Meta</a></li>
           <li><a class="smf-link" href="/shooting-photo-restaurant">Shooting photo</a></li>
-          <li><a class="smf-link" href="/gusto">Gusto, l'IA des restaurateurs</a></li>
+          <li><a class="smf-link" href="/gusto">Gusto, le compagnon des restaurateurs</a></li>
         </ul>
       </div>
       <div class="smf-col" role="navigation" aria-label="Ressources">
