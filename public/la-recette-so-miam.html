@@ -525,8 +525,27 @@
         margin-bottom: 2px;
       }
       .plus a {
-        color: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: min(100%, 380px);
+        margin-top: 6px;
+        padding: 17px 16px;
+        border-radius: 9px;
+        background: var(--gold);
+        color: var(--ink);
         font-weight: bold;
+        font-size: clamp(15px, 4.2vw, 17px);
+        text-decoration: none;
+        transition: transform 0.2s;
+      }
+      .plus a:hover {
+        transform: translateY(-2px);
+      }
+      .plus a span {
+        font-size: 21px;
+        line-height: 1;
       }
       @media (min-width: 800px) {
         .plus ul {
@@ -876,7 +895,7 @@
             <li><b>Site web</b>Fait pour Google et les IA.</li>
             <li><b>Visibilité sur les IA</b>Tu vois si ChatGPT cite ton restaurant.</li>
           </ul>
-          <a href="/gusto">Voir tout ce que fait Gusto →</a>
+          <a href="/gusto">Voir tout ce que fait Gusto <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section id="choix">
