@@ -452,7 +452,7 @@ input[aria-invalid=true]{border-color:var(--rouge)}
         ${r.lockedActions ? `<div class="verrou" aria-hidden="true">${'<i></i>'.repeat(r.lockedActions)}</div><p class="petit">${r.lockedActions} action${r.lockedActions > 1 ? 's' : ''} de plus dans ton plan complet, visible dès que ton essai démarre.</p>` : ''}</div>
       <div class="bloc"><h3>Tu préfères en parler ?</h3><p style="font-size:14px">Thomas regarde ton diagnostic avec toi, en visio. Offert, sans obligation d'achat.</p>
         <a class="second" id="appel" href="${APPEL}" target="_blank" rel="noopener">Réserver un diagnostic offert avec Thomas</a></div>`,
-      `<button class="cta" id="essai" type="button">Lancer Gusto sur mon restaurant</button><p class="petit">14 jours gratuits · puis 79 €/mois · sans engagement</p>`, null);
+      `<button class="cta" id="essai" type="button">Lancer Gusto sur mon restaurant</button><p class="petit">14 jours gratuits · puis 79 €<span class="ht" style="font-size:.72em;font-weight:500;opacity:.65;letter-spacing:.03em;margin-left:.25em">HT</span>/mois · sans engagement</p>`, null);
     document.getElementById('essai').onclick = paiement;
     document.getElementById('appel').onclick = () => suivi('diagnostic_appel');
   }
@@ -466,7 +466,7 @@ input[aria-invalid=true]{border-color:var(--rouge)}
       <div class="bloc">
         <div class="recap"><span>À payer aujourd'hui</span><b>0 €</b></div>
         <div class="recap"><span>Pendant 14 jours</span><b>aucun prélèvement</b></div>
-        <div class="recap"><span>Ensuite</span><b>79 € / mois</b></div>
+        <div class="recap"><span>Ensuite</span><b>79 €<span class="ht" style="font-size:.72em;font-weight:500;opacity:.65;letter-spacing:.03em;margin-left:.25em">HT</span> / mois</b></div>
         <div class="recap"><span>Arrêt</span><b>1 clic, quand tu veux</b></div>
       </div>`,
       `<button class="cta" id="payer" type="button">Démarrer mon essai</button><p class="petit">Paiement sécurisé par Stripe</p>`, resultat);
