@@ -329,3 +329,10 @@ h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4
 
 .gros{font-size:clamp(50px,17vw,74px)}.gros small{font-size:20px}
 .ligne b,.fleche,.nav h3{font-family:'Space Grotesk',sans-serif;font-weight:700}.ligne b{font-size:16px}
+/* --- 20/12/2026 : vidéo de présentation dans le haut de page (remplace la scène) --- */
+.hero{padding-bottom:36px}
+.hero .grille{display:flex;flex-direction:column}
+.hero .htxt{display:contents}
+.hero .gv-hero{order:3;margin-top:24px}
+.hero .cta-hero{order:4}
+@media(min-width:900px){.hero{padding-bottom:64px}.hero .grille{display:grid;padding-top:44px}.hero .htxt{display:block;padding-bottom:0}.hero .gv-hero{order:0;margin-top:0}}
