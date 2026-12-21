@@ -78,7 +78,7 @@ export default async function handler(req, res) {
       phone_number_collection: { enabled: true },
       ...(customerEmail ? { customer_email: customerEmail } : {}),
       custom_text: {
-        submit: { message: '0 € aujourd’hui. Après 14 jours : 79 € HT par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Ton restaurant est hors de France ? Tu paies HT : coche « J’achète en tant qu’entreprise » et indique ton numéro de TVA.' },
+        submit: { message: '0 € aujourd’hui. Après 14 jours : 79 € HT par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Ton restaurant est hors de France ? Tu paies HT : coche la case du numéro de TVA et indique-le.' },
       },
       success_url: `${site}/gusto-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: diagnosticId
