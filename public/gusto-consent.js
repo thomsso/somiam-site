@@ -77,6 +77,12 @@
     fbq('set', 'autoConfig', false, pixelId);
     fbq('init', pixelId);
     fbq('track', 'PageView');
+    // Page « C'est parti » : l'essai vient de commencer. Meme identifiant que
+    // l'envoi du serveur (webhook Stripe) pour que Meta ne le compte qu'une fois.
+    const sessionId = new URLSearchParams(location.search).get('session_id');
+    if (/^\/gusto-success(?:\.html)?$/.test(location.pathname) && sessionId && /^cs_[A-Za-z0-9_]+$/.test(sessionId)) {
+      fbq('track', 'StartTrial', { currency: 'EUR', value: 0, predicted_ltv: 948, content_name: 'Gusto' }, { eventID: sessionId });
+    }
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://connect.facebook.net/en_US/fbevents.js';

@@ -36,6 +36,21 @@ export default async function handler(req, res) {
     }
     const site = process.env.SITE_URL || 'https://www.so-miam.com';
 
+    // Suivi Meta (essai commence) : le webhook renvoie ces infos a Meta par le
+    // serveur. Cookies du pixel du site, adresse IP et navigateur du visiteur.
+    const cookies = Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => {
+      const i = c.indexOf('=');
+      return i > 0 ? [c.slice(0, i).trim(), decodeURIComponent(c.slice(i + 1).trim())] : ['', ''];
+    }));
+    const clip = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const ip = clip(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(), 64);
+    const tracking = {
+      ...(/^fb\.\d\.\d+\.\d+$/.test(cookies._fbp || '') ? { meta_fbp: clip(cookies._fbp, 100) } : {}),
+      ...(/^fb\.\d\.\d+\.\S+$/.test(cookies._fbc || '') ? { meta_fbc: clip(cookies._fbc, 400) } : {}),
+      ...(ip ? { meta_ip: ip } : {}),
+      ...(req.headers['user-agent'] ? { meta_ua: clip(req.headers['user-agent'], 400) } : {}),
+    };
+
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [
@@ -57,10 +72,13 @@ export default async function handler(req, res) {
         restaurant_name: typeof restaurantName === 'string' ? restaurantName.trim().slice(0, 200) : '',
         ...(partnerCode ? { affiliate_code: partnerCode } : {}),
         ...(diagnosticId ? { diagnostic_id: diagnosticId } : {}),
+        ...tracking,
       },
+      // Telephone demande pour l'appel du 7e jour de l'essai (decision du 21/12/2026).
+      phone_number_collection: { enabled: true },
       ...(customerEmail ? { customer_email: customerEmail } : {}),
       custom_text: {
-        submit: { message: '0 € aujourd’hui. Ton essai dure 14 jours et tu arrêtes en 1 clic depuis ton compte, quand tu veux. Ton restaurant est hors de France ? Tu paies HT : coche « J’achète en tant qu’entreprise » et indique ton numéro de TVA.' },
+        submit: { message: '0 € aujourd’hui. Après 14 jours : 79 € HT par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Ton restaurant est hors de France ? Tu paies HT : coche « J’achète en tant qu’entreprise » et indique ton numéro de TVA.' },
       },
       success_url: `${site}/gusto-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: diagnosticId
@@ -68,7 +86,7 @@ export default async function handler(req, res) {
         : `${site}/gusto${partnerCode ? '?ref=' + encodeURIComponent(partnerCode) : ''}`,
       locale: 'fr',
       allow_promotion_codes: true,
-      // 69 EUR HT : Stripe Tax ajoute la TVA d'apres l'adresse de facturation
+      // 79 EUR HT : Stripe Tax ajoute la TVA d'apres l'adresse de facturation
       // (obligatoire). Un restaurateur est une entreprise : numero de TVA propose.
       // Hors de France, il paie HT (decision du 21/12/2026) : avec son numero,
       // Stripe autoliquide ; sans lui, le webhook de Gusto marque le client
