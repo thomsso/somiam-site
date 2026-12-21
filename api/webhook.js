@@ -131,9 +131,22 @@ export default async function handler(req, res) {
       const result = await inviteRes.json();
 
       if (!inviteRes.ok) {
-        // 409 = already registered — not an error, just skip
+        // 409 = adresse deja connue de Gusto : pas d'invitation possible, mais
+        // la page « C'est parti » promet un e-mail. On lui envoie son lien
+        // (invitation renvoyee si jamais ouvert, sinon lien de connexion).
         if (inviteRes.status === 409) {
           console.log(`User already exists: ${email}`);
+          try {
+            const again = await fetch(`${process.env.PLATFORM_URL || 'https://app.so-miam.com'}/api/billing/resend-invite`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email }),
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!again.ok) console.error('Resend link failed:', again.status);
+          } catch (err) {
+            console.error('Resend link error:', err.message);
+          }
         } else {
           console.error('Invite failed:', inviteRes.status);
           return res.status(503).json({ error: 'Invitation temporarily unavailable' });
