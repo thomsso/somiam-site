@@ -92,7 +92,7 @@ export default async function handler(req, res) {
       phone_number_collection: { enabled: true },
       ...(customerEmail ? { customer_email: customerEmail } : {}),
       custom_text: {
-        submit: { message: '0 € aujourd’hui. Après 14 jours : 79 € HT par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Ton restaurant est hors de France ? Tu paies HT : coche la case du numéro de TVA et indique-le.' },
+        submit: { message: '0 € aujourd’hui. Après 14 jours : 79 € HT par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Hors de France, ta facture part en HT.' },
       },
       success_url: `${site}/gusto-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: diagnosticId
@@ -101,13 +101,12 @@ export default async function handler(req, res) {
       locale: 'fr',
       allow_promotion_codes: true,
       // 79 EUR HT : Stripe Tax ajoute la TVA d'apres l'adresse de facturation
-      // (obligatoire). Un restaurateur est une entreprise : numero de TVA propose.
-      // Hors de France, il paie HT (decision du 21/12/2026) : avec son numero,
-      // Stripe autoliquide ; sans lui, le webhook de Gusto marque le client
+      // (obligatoire). Jamais de case « numero de TVA » : une fois cochee, Stripe
+      // rend le numero obligatoire et bloque le paiement (vente perdue, 22/12/2026).
+      // Hors de France, il paie HT (decision du 21/12/2026) : le webhook de Gusto marque le client
       // `tax_exempt: reverse` avant la premiere facture (lib/tva-hors-france.ts).
       automatic_tax: { enabled: true },
       billing_address_collection: 'required',
-      tax_id_collection: { enabled: true },
       integration_identifier: 'gusto_landing_checkout_kX9mQ2wL',
     });
 
