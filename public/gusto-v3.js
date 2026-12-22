@@ -96,7 +96,7 @@ async function startCheckout() {
     const response = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ restaurantName: '', affiliateCode }),
+      body: JSON.stringify({ restaurantName: '', affiliateCode, provenance: window.gustoProvenance }),
       signal: AbortSignal.timeout(20000)
     });
     if (!response.ok) throw new Error('Checkout unavailable');

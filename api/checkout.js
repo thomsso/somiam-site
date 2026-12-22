@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { provenanceMetadata } from '../lib/provenance.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -9,7 +10,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { restaurantName: typedName, affiliateCode, diagnosticId: rawDiagnosticId } = req.body || {};
+    const { restaurantName: typedName, affiliateCode, diagnosticId: rawDiagnosticId, provenance: rawProvenance } = req.body || {};
     const partnerCode = typeof affiliateCode === 'string' && /^[a-z0-9]{12}$/.test(affiliateCode) ? affiliateCode : null;
 
     // Essai lance depuis le diagnostic gratuit : Gusto rend l'e-mail deja
@@ -51,6 +52,10 @@ export default async function handler(req, res) {
       ...(req.headers['user-agent'] ? { meta_ua: clip(req.headers['user-agent'], 400) } : {}),
     };
 
+    // D'ou vient l'essai (pub, e-mail, Instagram, LinkedIn...) : lisible sur la
+    // session et sur l'abonnement dans Stripe.
+    const provenance = provenanceMetadata(rawProvenance, { partner: Boolean(partnerCode) });
+
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [
@@ -66,12 +71,14 @@ export default async function handler(req, res) {
           source: 'gusto-landing-page',
           ...(partnerCode ? { affiliate_code: partnerCode } : {}),
           ...(diagnosticId ? { diagnostic_id: diagnosticId } : {}),
+          ...provenance,
         },
       },
       metadata: {
         restaurant_name: typeof restaurantName === 'string' ? restaurantName.trim().slice(0, 200) : '',
         ...(partnerCode ? { affiliate_code: partnerCode } : {}),
         ...(diagnosticId ? { diagnostic_id: diagnosticId } : {}),
+        ...provenance,
         ...tracking,
       },
       // Telephone demande pour l'appel du 7e jour de l'essai (decision du 21/12/2026).

@@ -474,7 +474,7 @@ input[aria-invalid=true]{border-color:var(--rouge)}
     bouton.onclick = async () => {
       sansErreur(); bouton.disabled = true; bouton.textContent = 'Ouverture de l\'essai…';
       try {
-        const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ restaurantName: r.place.name, diagnosticId: d.id }), signal: AbortSignal.timeout(25000) });
+        const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ restaurantName: r.place.name, diagnosticId: d.id, provenance: window.gustoProvenance }), signal: AbortSignal.timeout(25000) });
         if (!res.ok) throw new Error();
         const url = new URL((await res.json()).url);
         if (url.protocol !== 'https:' || url.hostname !== 'checkout.stripe.com') throw new Error();
@@ -515,6 +515,7 @@ input[aria-invalid=true]{border-color:var(--rouge)}
   if (new URLSearchParams(location.search).get('d') && depart && UUID.test(depart)) reprendre(depart); else intro();
 })();
 </script>
+<script defer src="/gusto-provenance.js?v=1"></script>
 <script defer src="/gusto-consent.js"></script>
 </body>
 </html>
