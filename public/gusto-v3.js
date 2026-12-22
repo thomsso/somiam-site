@@ -103,6 +103,9 @@ async function startCheckout() {
     const data = await response.json();
     const url = new URL(data.url);
     if (url.protocol !== 'https:' || url.hostname !== 'checkout.stripe.com') throw new Error('Invalid checkout URL');
+    // Suivi Meta : départ vers la page de paiement, une fois par clic. L'appel rend
+    // la main tout de suite et une erreur du pixel ne retient jamais le départ.
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'InitiateCheckout', { currency: 'EUR', value: 0, content_name: 'Gusto' }); } catch {}
     window.location.assign(url.href);
   } catch {
     resetCheckout();
