@@ -1,6 +1,7 @@
 import Stripe from 'stripe';
 import { buffer } from 'node:stream/consumers';
 import { createHash } from 'node:crypto';
+import { sendTrialReminder } from '../lib/rappel-essai.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -184,6 +185,10 @@ export default async function handler(req, res) {
       }
     }
   }
+
+  // Essai laisse sur la page de paiement : un seul e-mail de rappel, eteint par
+  // defaut (RAPPEL_ESSAI). N'echoue jamais vis-a-vis de Stripe.
+  if (event.type === 'checkout.session.expired') await sendTrialReminder(stripe, event.data.object);
 
   return res.status(200).json({ received: true });
 }

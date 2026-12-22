@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { provenanceMetadata } from '../lib/provenance.js';
+import { reminderEnabled } from '../lib/rappel-essai.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -56,6 +57,10 @@ export default async function handler(req, res) {
     // session et sur l'abonnement dans Stripe.
     const provenance = provenanceMetadata(rawProvenance, { partner: Boolean(partnerCode) });
 
+    // Rappel d'un paiement abandonne (lib/rappel-essai.js), eteint par defaut.
+    // Sans e-mail connu avant Stripe, aucun rappel n'est possible.
+    const reminder = reminderEnabled() && Boolean(customerEmail);
+
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [
@@ -80,7 +85,9 @@ export default async function handler(req, res) {
         ...(diagnosticId ? { diagnostic_id: diagnosticId } : {}),
         ...provenance,
         ...tracking,
+        ...(reminder ? { rappel_essai: '1' } : {}),
       },
+      ...(reminder ? { after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } } } : {}),
       // Telephone demande pour l'appel du 7e jour de l'essai (decision du 21/12/2026).
       phone_number_collection: { enabled: true },
       ...(customerEmail ? { customer_email: customerEmail } : {}),
