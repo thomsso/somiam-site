@@ -1,6 +1,7 @@
 import Stripe from 'stripe';
 import { provenanceMetadata } from '../lib/provenance.js';
 import { reminderEnabled } from '../lib/rappel-essai.js';
+import { prixGusto } from '../lib/prix-gusto.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -61,11 +62,12 @@ export default async function handler(req, res) {
     // Sans e-mail connu avant Stripe, aucun rappel n'est possible.
     const reminder = reminderEnabled() && Boolean(customerEmail);
 
+    const prix = prixGusto();
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [
         {
-          price: process.env.STRIPE_PRICE_ID,
+          price: prix.price,
           quantity: 1,
         },
       ],
@@ -92,7 +94,7 @@ export default async function handler(req, res) {
       phone_number_collection: { enabled: true },
       ...(customerEmail ? { customer_email: customerEmail } : {}),
       custom_text: {
-        submit: { message: '0 € aujourd’hui. Après 14 jours : 79 € HT par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Hors de France, ta facture part en HT.' },
+        submit: { message: `0 € aujourd’hui. Après 14 jours : ${prix.texte} par mois, sans engagement. Tu arrêtes quand tu veux depuis ton compte. Hors de France, ta facture part en HT.` },
       },
       success_url: `${site}/gusto-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: diagnosticId
@@ -100,7 +102,7 @@ export default async function handler(req, res) {
         : `${site}/gusto${partnerCode ? '?ref=' + encodeURIComponent(partnerCode) : ''}`,
       locale: 'fr',
       allow_promotion_codes: true,
-      // 79 EUR HT : Stripe Tax ajoute la TVA d'apres l'adresse de facturation
+      // 79 EUR HT (puis 129 EUR TTC, lib/prix-gusto.js) : Stripe Tax calcule la TVA d'apres l'adresse de facturation
       // (obligatoire). Jamais de case « numero de TVA » : une fois cochee, Stripe
       // rend le numero obligatoire et bloque le paiement (vente perdue, 22/12/2026).
       // Hors de France, il paie HT (decision du 21/12/2026) : le webhook de Gusto marque le client

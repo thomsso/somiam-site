@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import { buffer } from 'node:stream/consumers';
 import { createHash } from 'node:crypto';
 import { sendTrialReminder } from '../lib/rappel-essai.js';
+import { prixGusto } from '../lib/prix-gusto.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -42,7 +43,7 @@ async function sendTrialToMeta(session, created) {
       action_source: 'website',
       event_source_url: 'https://www.so-miam.com/gusto',
       user_data: user,
-      custom_data: { currency: 'EUR', value: 0, predicted_ltv: 79 * 12, content_name: 'Gusto' },
+      custom_data: { currency: 'EUR', value: 0, predicted_ltv: prixGusto(session.created * 1000).horsTva * 12, content_name: 'Gusto' },
     }],
     ...(process.env.META_CAPI_TEST_CODE ? { test_event_code: process.env.META_CAPI_TEST_CODE } : {}),
   };

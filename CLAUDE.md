@@ -35,7 +35,7 @@ Scrape Shield obfusque les emails du HTML servi (`[email protected]` + décodeur
 - **Redirections apex → www** : configurées au niveau du domaine dans le dashboard Vercel, exécutées AVANT le routage du projet. Une règle `vercel.json` avec `has: host` reste donc inerte — le status code (307/308) se change dans Settings → Domains.
 
 ### Stripe
-- Checkout Session : 69 € HT/mois, 14 jours d’essai avec carte (nouvelles ventes ; tarifs historiques préservés)
+- Checkout Session : 79 € HT/mois jusqu’au 18/02/2027, puis 129 € TTC (bascule automatique, `lib/prix-gusto.js` pour Stripe et `public/prix-gusto.js` pour l’affichage), 14 jours d’essai avec carte ; tarifs historiques préservés. Aucune mention HT ni TTC sur les pages, sauf CGV et page de paiement
 - Webhook `/api/webhook` → crée compte sur app.so-miam.com via invite-restaurateur (hasFormation: false)
 - Price ID : dans env var `STRIPE_PRICE_ID`
 

@@ -294,7 +294,7 @@ dialog.checkout-error .btn{background:var(--encre);color:var(--blanc)}
 @media(min-width:900px){.proof-slide{flex-basis:340px}.temoins .glisse{display:none}}
 
 /* --- 20/12/2026 : page aérée (version 1 choisie par Thomas) --- */
-.sous{font-size:14px}.hors-taxe{font-size:.8em;font-weight:500;opacity:.65;letter-spacing:.03em;margin-left:.25em}
+.sous{font-size:14px}
 .wrap{padding:0 24px}
 h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.03em}
 .hero h1{line-height:1.04}
@@ -336,3 +336,15 @@ h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4
 .hero .gv-hero{order:3;margin-top:24px}
 .hero .cta-hero{order:4}
 @media(min-width:900px){.hero{padding-bottom:64px}.hero .grille{display:grid;padding-top:44px}.hero .htxt{display:block;padding-bottom:0}.hero .gv-hero{order:0;margin-top:0}}
+
+/* Offre de lancement, du 18/01 au 18/02/2027 : visible seulement avec data-offre-gusto (prix-gusto.js). */
+html:not([data-offre-gusto]) .offre-l{display:none}
+.lct{display:inline-block;background:var(--encre);color:var(--blanc);font-weight:500;font-size:15px;line-height:1.3;padding:8px 14px;border-radius:10px;margin-top:32px}
+.lct b{display:block;color:var(--jaune);font-size:17px}
+[data-offre-gusto] .prix .gros{margin-top:18px}
+.garde{font-size:16px;font-weight:700;line-height:1.35;margin-top:26px;max-width:460px}
+.apres{border:2px solid var(--encre);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;max-width:460px}
+.apres span{font-size:15px;line-height:1.25;font-weight:600}
+.apres b{font-family:'Syne';font-weight:800;font-size:26px;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-align:right}
+.apres small{display:block;font-family:'Space Grotesk';font-size:14px;font-weight:600;letter-spacing:0;margin-top:5px}
+[data-offre-gusto] .prix ul{margin:32px 0}
