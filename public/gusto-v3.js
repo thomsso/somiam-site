@@ -105,13 +105,19 @@ async function startCheckout() {
     if (url.protocol !== 'https:' || url.hostname !== 'checkout.stripe.com') throw new Error('Invalid checkout URL');
     window.location.assign(url.href);
   } catch {
-    checkoutPending = false;
-    checkoutButtons.forEach(button => {
-      button.innerHTML = button.dataset.originalContent;
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
-    });
+    resetCheckout();
     $('.checkout-error').showModal();
   }
 }
+function resetCheckout() {
+  checkoutPending = false;
+  checkoutButtons.forEach(button => {
+    button.innerHTML = button.dataset.originalContent;
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+  });
+}
+// Retour arrière depuis Stripe : le navigateur ressort la page telle quelle,
+// boutons bloqués sur « Ouverture de l’essai… ». On les rend.
+window.addEventListener('pageshow', event => { if (event.persisted && checkoutPending) resetCheckout(); });
 checkoutButtons.forEach(button => button.addEventListener('click', startCheckout));

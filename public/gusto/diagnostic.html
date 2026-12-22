@@ -488,6 +488,12 @@ input[aria-invalid=true]{border-color:var(--rouge)}
     };
   }
 
+  // Retour arrière depuis Stripe : la page ressort telle quelle, bouton bloqué.
+  window.addEventListener('pageshow', (ev) => {
+    const bouton = document.getElementById('payer');
+    if (ev.persisted && bouton) { bouton.disabled = false; bouton.textContent = 'Démarrer mon essai'; }
+  });
+
   // ── Reprise : lien d'une relance (?d=…) ou retour depuis Stripe ──
   const garder = () => { try { sessionStorage.setItem('gusto-diagnostic', d.id); } catch {} };
   async function reprendre(id) {
