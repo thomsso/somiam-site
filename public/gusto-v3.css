@@ -151,6 +151,14 @@ h2{font-size:clamp(32px,8.6vw,60px)}
 .fige .frappe{max-width:100%;animation:none;white-space:normal;border:0}
 @keyframes tape{to{max-width:100%}}
 .rep .l2{white-space:normal}
+/* démo demande d'avis */
+.tot{font-style:normal;font-size:12.5px;font-weight:700;background:#ece8dd;color:#3c382f;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.dmd{background:#f3f1ea;border-radius:16px;padding:20px 16px;text-align:center}
+.dmd small{display:block;font-size:13px;color:#5d584c}
+.dmd b{display:block;font-weight:700;font-size:24px;line-height:1.12;letter-spacing:-.03em;margin:10px 0 6px;text-wrap:balance}
+.dmd p{font-size:16px;text-wrap:balance}
+.dmd-et{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:330px;margin:16px auto 0}
+.dmd-et svg{width:100%;padding:20%;background:#fff;border:1px solid #e4e0d6;border-radius:12px;fill:var(--jaune);display:block}
 /* démo site */
 .nav{max-width:250px;margin:0 auto;border-radius:24px;border:5px solid #2b2822;overflow:hidden;background:#fff;color:var(--encre);position:relative}
 .nav .ph{height:150px;background:url(/images/gusto/v3/salle-maison-l-5.webp) center/cover;position:relative}
